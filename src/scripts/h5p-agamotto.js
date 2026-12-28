@@ -284,7 +284,7 @@ export default class Agamotto extends H5P.Question {
       if (!this.params.items || this.maxItem < 1) {
         const warning = document.createElement('div');
         warning.classList.add('h5p-agamotto-warning');
-        warning.innerHTML = 'I really need at least two images :-)';
+        warning.innerText = 'I really need at least two images :-)';
         content.appendChild(warning);
         return content;
       }
@@ -626,7 +626,7 @@ export default class Agamotto extends H5P.Question {
       intro = (intro !== undefined) ? Util.htmlDecode(`${intro} `) : '';
       const descriptionText = (this.descriptions) ? this.descriptions.getCurrentDescriptionText() : '';
       let announcement = `${intro}${this.images.getCurrentAltTag()}. ${descriptionText}`;
-      announcement = Util.stripHTML(announcement);
+      announcement = Util.toPlainText(announcement);
       // Use ARIA live region provided by H5P.Question
       this.read(announcement);
     };

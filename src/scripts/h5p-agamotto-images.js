@@ -20,9 +20,9 @@ export default class Images {
 
     // Sanitize properties
     this.images.map((image) => {
-      image.alt = Util.stripHTML(image.alt);
-      image.title = Util.stripHTML(image.title);
-      image.description = Util.stripHTML(image.description);
+      image.alt = Util.toPlainText(image.alt);
+      image.title = Util.toPlainText(image.title);
+      image.description = Util.toPlainText(image.description);
     });
 
     this.ratio = this.images[0].img.naturalWidth / this.images[0].img.naturalHeight;
